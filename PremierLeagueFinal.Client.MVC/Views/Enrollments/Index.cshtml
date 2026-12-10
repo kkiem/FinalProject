@@ -1,0 +1,107 @@
+﻿@model PremierLeagueFinal.Client.MVC.Models.EnrollmentsPageViewModel
+@{
+    ViewData["Title"] = "Enrollments";
+}
+
+<h2 class="mb-3">Club &harr; Competition Enrollments (Many-to-Many)</h2>
+
+<div class="card mb-4">
+    <div class="card-header fw-bold">Enroll a Club in a Competition</div>
+    <div class="card-body">
+        <form method="post" asp-action="Enroll" class="row g-3 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label">Club</label>
+                <select name="clubId" class="form-select" required>
+                    @foreach (var c in Model.Clubs)
+                    {
+                        <option value="@c.ClubID">@c.ClubName</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label class="form-label">Competition</label>
+                <select name="competitionId" class="form-select" required>
+                    @foreach (var comp in Model.Competitions)
+                    {
+                        <option value="@comp.CompetitionID">@comp.CompetitionName (@comp.Season)</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-success w-100">Enroll Club</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-5">
+        <form method="get" asp-action="Index" class="input-group">
+            <select name="filterClubId" class="form-select">
+                <option value="">Filter by Club...</option>
+                @foreach (var c in Model.Clubs)
+                {
+                    if (Model.FilterClubId == c.ClubID)
+                    {
+                        <option value="@c.ClubID" selected>@c.ClubName</option>
+                    }
+                    else
+                    {
+                        <option value="@c.ClubID">@c.ClubName</option>
+                    }
+                }
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+    </div>
+    <div class="col-md-5">
+        <form method="get" asp-action="Index" class="input-group">
+            <select name="filterCompId" class="form-select">
+                <option value="">Filter by Competition...</option>
+                @foreach (var comp in Model.Competitions)
+                {
+                    if (Model.FilterCompId == comp.CompetitionID)
+                    {
+                        <option value="@comp.CompetitionID" selected>@comp.CompetitionName</option>
+                    }
+                    else
+                    {
+                        <option value="@comp.CompetitionID">@comp.CompetitionName</option>
+                    }
+                }
+            </select>
+            <button type="submit" class="btn btn-primary">Filter</button>
+        </form>
+    </div>
+    <div class="col-md-2">
+        <a asp-action="Index" class="btn btn-outline-secondary w-100">Show All</a>
+    </div>
+</div>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Club</th>
+            <th>Competition</th>
+            <th>Season</th>
+            <th style="width: 130px;">Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model.Enrollments)
+        {
+            <tr>
+                <td class="fw-semibold">@e.ClubName</td>
+                <td>@e.CompetitionName</td>
+                <td>@e.Season</td>
+                <td>
+                    <form method="post" asp-action="Unenroll" onsubmit="return confirmDelete('this enrollment');">
+                        <input type="hidden" name="clubId" value="@e.ClubID" />
+                        <input type="hidden" name="competitionId" value="@e.CompetitionID" />
+                        <button type="submit" class="btn btn-sm btn-danger">Unenroll</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

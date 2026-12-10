@@ -1,0 +1,63 @@
+﻿@model PremierLeagueFinal.Client.MVC.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h2 class="mb-3">Premier League Manager — MVC Web Client</h2>
+<p class="text-muted">Connected to <code>PremierLeagueFinal.Services</code> REST API (no direct SQL Server connection).</p>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Clubs</h6>
+                <h2 class="fw-bold">@Model.ClubCount</h2>
+                <a asp-controller="Clubs" asp-action="Index" class="btn btn-sm btn-outline-primary">Manage Clubs</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Competitions</h6>
+                <h2 class="fw-bold">@Model.CompetitionCount</h2>
+                <a asp-controller="Competitions" asp-action="Index" class="btn btn-sm btn-outline-primary">Manage Competitions</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Enrollments (M:N)</h6>
+                <h2 class="fw-bold">@Model.EnrollmentCount</h2>
+                <a asp-controller="Enrollments" asp-action="Index" class="btn btn-sm btn-outline-primary">Manage Enrollments</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card text-center">
+            <div class="card-body">
+                <h6 class="text-muted">Regions (Lookup)</h6>
+                <h2 class="fw-bold">@Model.RegionCount</h2>
+                <a asp-controller="Home" asp-action="LookupConfig" class="btn btn-sm btn-outline-secondary">View Lookup &amp; Config</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h5>Active Configuration (from AppConfig API)</h5>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr><th>Key</th><th>Value</th><th>Description</th></tr>
+    </thead>
+    <tbody>
+        @foreach (var cfg in Model.Configs)
+        {
+            <tr>
+                <td><code>@cfg.ConfigKey</code></td>
+                <td>@cfg.ConfigValue</td>
+                <td>@cfg.Description</td>
+            </tr>
+        }
+    </tbody>
+</table>

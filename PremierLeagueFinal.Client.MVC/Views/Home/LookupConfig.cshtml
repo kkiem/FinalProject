@@ -1,0 +1,42 @@
+﻿@model PremierLeagueFinal.Client.MVC.Models.LookupConfigViewModel
+@{
+    ViewData["Title"] = "Regions & Config";
+}
+
+<h2 class="mb-3">Lookup &amp; Configuration Tables (Read-Only)</h2>
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <h5>Regions (Lookup Table)</h5>
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr><th>Region ID</th><th>Region Name</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var r in Model.Regions)
+                {
+                    <tr><td>@r.RegionID</td><td>@r.RegionName</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <div class="col-md-7">
+        <h5>AppConfig (Configuration Table)</h5>
+        <table class="table table-bordered table-striped">
+            <thead>
+                <tr><th>ID</th><th>Key</th><th>Value</th><th>Description</th></tr>
+            </thead>
+            <tbody>
+                @foreach (var c in Model.Configs)
+                {
+                    <tr>
+                        <td>@c.ConfigID</td>
+                        <td><code>@c.ConfigKey</code></td>
+                        <td>@c.ConfigValue</td>
+                        <td>@c.Description</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

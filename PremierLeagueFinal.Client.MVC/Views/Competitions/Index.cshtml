@@ -1,0 +1,76 @@
+﻿@model PremierLeagueFinal.Client.MVC.Models.CompetitionsPageViewModel
+@{
+    ViewData["Title"] = "Competitions";
+}
+
+<h2 class="mb-3">Competitions</h2>
+
+<form method="get" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="search" value="@Model.Search" class="form-control" placeholder="Search by competition name, season, or tier..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Show All</a>
+    </div>
+</form>
+
+<div class="card mb-4">
+    <div class="card-header fw-bold">
+        @(Model.IsEditing ? $"Edit Competition (#{Model.EditCompetition.CompetitionID})" : "Add New Competition")
+    </div>
+    <div class="card-body">
+        <form method="post" asp-action="Save" class="row g-3">
+            <input type="hidden" name="CompetitionID" value="@Model.EditCompetition.CompetitionID" />
+            <div class="col-md-5">
+                <label class="form-label">Competition Name</label>
+                <input type="text" name="CompetitionName" value="@Model.EditCompetition.CompetitionName" class="form-control" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Season</label>
+                <input type="text" name="Season" value="@Model.EditCompetition.Season" class="form-control" placeholder="e.g. 2026/27" required />
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Tier</label>
+                <input type="text" name="Tier" value="@Model.EditCompetition.Tier" class="form-control" placeholder="e.g. European" required />
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-success">@(Model.IsEditing ? "Save Changes" : "Add Competition")</button>
+                @if (Model.IsEditing)
+                {
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                }
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Competition Name</th>
+            <th>Season</th>
+            <th>Tier</th>
+            <th style="width: 170px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var comp in Model.Competitions)
+        {
+            <tr>
+                <td>@comp.CompetitionID</td>
+                <td class="fw-semibold">@comp.CompetitionName</td>
+                <td>@comp.Season</td>
+                <td>@comp.Tier</td>
+                <td>
+                    <a asp-action="Index" asp-route-editId="@comp.CompetitionID" asp-route-search="@Model.Search" class="btn btn-sm btn-warning">Edit</a>
+                    <form method="post" asp-action="Delete" class="d-inline" onsubmit="return confirmDelete('this competition');">
+                        <input type="hidden" name="id" value="@comp.CompetitionID" />
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

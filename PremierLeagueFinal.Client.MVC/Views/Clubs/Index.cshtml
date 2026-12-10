@@ -1,0 +1,95 @@
+﻿@model PremierLeagueFinal.Client.MVC.Models.ClubsPageViewModel
+@{
+    ViewData["Title"] = "Clubs";
+}
+
+<h2 class="mb-3">Clubs</h2>
+
+<form method="get" asp-action="Index" class="row g-2 mb-4">
+    <div class="col-md-5">
+        <input type="text" name="search" value="@Model.Search" class="form-control" placeholder="Search by club name, city, or stadium..." />
+    </div>
+    <div class="col-auto">
+        <button type="submit" class="btn btn-primary">Search</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Show All</a>
+    </div>
+</form>
+
+<div class="card mb-4">
+    <div class="card-header fw-bold">
+        @(Model.IsEditing ? $"Edit Club (#{Model.EditClub.ClubID})" : "Add New Club")
+    </div>
+    <div class="card-body">
+        <form method="post" asp-action="Save" class="row g-3">
+            <input type="hidden" name="ClubID" value="@Model.EditClub.ClubID" />
+            <div class="col-md-3">
+                <label class="form-label">Club Name</label>
+                <input type="text" name="ClubName" value="@Model.EditClub.ClubName" class="form-control" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">City</label>
+                <input type="text" name="City" value="@Model.EditClub.City" class="form-control" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Stadium</label>
+                <input type="text" name="Stadium" value="@Model.EditClub.Stadium" class="form-control" required />
+            </div>
+            <div class="col-md-3">
+                <label class="form-label">Region (Lookup)</label>
+                <select name="RegionID" class="form-select">
+                    <option value="">(None)</option>
+                    @foreach (var r in Model.Regions)
+                    {
+                        if (Model.EditClub.RegionID == r.RegionID)
+                        {
+                            <option value="@r.RegionID" selected>@r.RegionName</option>
+                        }
+                        else
+                        {
+                            <option value="@r.RegionID">@r.RegionName</option>
+                        }
+                    }
+                </select>
+            </div>
+            <div class="col-12">
+                <button type="submit" class="btn btn-success">@(Model.IsEditing ? "Save Changes" : "Add Club")</button>
+                @if (Model.IsEditing)
+                {
+                    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+                }
+            </div>
+        </form>
+    </div>
+</div>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Club Name</th>
+            <th>City</th>
+            <th>Stadium</th>
+            <th>Region</th>
+            <th style="width: 170px;">Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model.Clubs)
+        {
+            <tr>
+                <td>@c.ClubID</td>
+                <td class="fw-semibold">@c.ClubName</td>
+                <td>@c.City</td>
+                <td>@c.Stadium</td>
+                <td>@(c.RegionName ?? "-")</td>
+                <td>
+                    <a asp-action="Index" asp-route-editId="@c.ClubID" asp-route-search="@Model.Search" class="btn btn-sm btn-warning">Edit</a>
+                    <form method="post" asp-action="Delete" class="d-inline" onsubmit="return confirmDelete('this club');">
+                        <input type="hidden" name="id" value="@c.ClubID" />
+                        <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

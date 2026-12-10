@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="PremierLeagueFinal.Client.MVC/PremierLeagueFinal.Client.MVC.csproj" />
+  <Project Path="PremierLeagueFinal.Client.WinForms/PremierLeagueFinal.Client.WinForms.csproj" />
+  <Project Path="PremierLeagueFinal.Services/PremierLeagueFinal.Services.csproj" />
+</Solution>
